@@ -224,11 +224,11 @@ export async function completeOidcLogin(
 }
 
 export async function registerAuthRoutes(app: FastifyInstance): Promise<void> {
-  const isProd = app.ctx.env.NODE_ENV === "production";
+  const isHttps = app.ctx.env.APP_URL.startsWith("https://");
 
   app.get("/api/v1/auth/config", async () => ({
     googleEnabled: Boolean(app.ctx.env.GOOGLE_CLIENT_ID),
-    devAuthEnabled: app.ctx.env.ALLOW_DEV_AUTH && !isProd,
+    devAuthEnabled: app.ctx.env.ALLOW_DEV_AUTH,
   }));
 
   app.get("/api/v1/auth/session", async (req) => {
@@ -259,11 +259,7 @@ export async function registerAuthRoutes(app: FastifyInstance): Promise<void> {
     const returnTo = sanitizeReturnTo(q.returnTo);
     const promptLogin = q.reauth === "1" || q.reauth === "true";
 
-    if (
-      !app.ctx.env.GOOGLE_CLIENT_ID &&
-      app.ctx.env.ALLOW_DEV_AUTH &&
-      !isProd
-    ) {
+    if (!app.ctx.env.GOOGLE_CLIENT_ID && app.ctx.env.ALLOW_DEV_AUTH) {
       // Dev mode when Google Client ID is blank: redirect directly to dev sign-in selector or auto-login if requested
       return reply.redirect(
         `${app.ctx.env.APP_URL}/sign-in?returnTo=${encodeURIComponent(returnTo)}&dev=1`,
@@ -284,7 +280,7 @@ export async function registerAuthRoutes(app: FastifyInstance): Promise<void> {
 
     reply.setCookie(OIDC_TX_COOKIE_NAME, signed, {
       httpOnly: true,
-      secure: isProd,
+      secure: isHttps,
       sameSite: "lax",
       path: "/",
       maxAge: 600,
@@ -337,7 +333,7 @@ export async function registerAuthRoutes(app: FastifyInstance): Promise<void> {
     setSessionCookie(
       reply,
       result.rawSessionToken,
-      isProd,
+      isHttps,
       result.maxAgeSeconds,
     );
     if (req.cookies?.[ANON_BAG_COOKIE_NAME]) {
@@ -347,8 +343,8 @@ export async function registerAuthRoutes(app: FastifyInstance): Promise<void> {
     return reply.redirect(`${app.ctx.env.APP_URL}${txPayload.returnTo}`);
   });
 
-  // Development & automated E2E test Google OIDC mock sign-in (strictly disabled in production)
-  if (app.ctx.env.ALLOW_DEV_AUTH && !isProd) {
+  // Development & demo sign-in (controlled by ALLOW_DEV_AUTH)
+  if (app.ctx.env.ALLOW_DEV_AUTH) {
     app.post("/api/v1/auth/dev-login", async (req, reply) => {
       const body = z
         .object({
@@ -387,7 +383,7 @@ export async function registerAuthRoutes(app: FastifyInstance): Promise<void> {
       setSessionCookie(
         reply,
         result.rawSessionToken,
-        false,
+        isHttps,
         result.maxAgeSeconds,
       );
       if (req.cookies?.[ANON_BAG_COOKIE_NAME]) {
