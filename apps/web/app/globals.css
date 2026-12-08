@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-graphite);
+    font-family: var(--font-text);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Signature animation: the Rule draws left-to-right once per session */
+@keyframes sw-rule-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.sw-rule-animate {
+  transform-origin: left center;
+  animation: sw-rule-draw var(--dur-rule) var(--ease-standard) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sw-rule-animate {
+    animation: none;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes sw-shimmer {
+  0% {
+    background-color: var(--color-fog);
+  }
+  50% {
+    background-color: var(--color-paper);
+  }
+  100% {
+    background-color: var(--color-fog);
+  }
+}
+
+.sw-skeleton {
+  animation: sw-shimmer 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sw-skeleton {
+    animation: none;
+    background-color: var(--color-fog);
+  }
+}

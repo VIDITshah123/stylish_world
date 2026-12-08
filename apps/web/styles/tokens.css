@@ -1,0 +1,45 @@
+:root {
+  /* colour (UI_UX.md §2 & §3.8 — Muted Pastel Botanical & Jewel light luxury palette) */
+  --color-paper: #dce7e2;
+  --color-fog: #ccdcd5;
+  --color-mist: #a5bdb3;
+  --color-stone: #7d9b90;
+  --color-pewter: #314a44;
+  --color-graphite: #172b27;
+  --color-ink: #09201c;
+  --color-sage: #7da89a;
+  --color-sage-deep: #135248;
+  --color-sage-tint: #c4dbd3;
+  --color-brick: #7d2b35;
+  --color-brick-tint: #e8d0d3;
+  --color-ochre: #6e4714;
+  --color-ochre-tint: #eadbc8;
+  --color-slate: #1f4461;
+  --color-slate-tint: #cfdce6;
+
+  /* type */
+  --font-display: var(--font-cormorant), Georgia, 'Times New Roman', serif;
+  --font-text: var(--font-hanken), system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* shape and motion */
+  --radius-control: 2px;
+  --radius-toast: 4px;
+  --radius-pill: 999px;
+  --radius-sheet: 16px;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --dur-micro: 120ms;
+  --dur-state: 200ms;
+  --dur-panel: 320ms;
+  --dur-rule: 600ms;
+  --shadow-overlay: 0 16px 40px rgba(0, 0, 0, 0.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-micro: 0ms;
+    --dur-state: 0ms;
+    --dur-panel: 0ms;
+    --dur-rule: 0ms;
+  }
+}

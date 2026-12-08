@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build & caches
+.next/
+dist/
+build/
+.turbo/
+*.tsbuildinfo
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Runtime SQLite & Media (TRD §4)
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/backups/
+uploads/
+
+# Logs & Test artifacts
+*.log
+coverage/
+playwright-report/
+test-results/
+.netlify/

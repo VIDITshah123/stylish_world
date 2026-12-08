@@ -1,0 +1,33 @@
+{
+  "name": "stylish-world",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@10.0.0",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev": "turbo run dev --parallel",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:e2e": "pnpm --filter @stylish-world/web test:e2e",
+    "db:migrate": "pnpm --filter @stylish-world/api db:migrate",
+    "db:seed": "pnpm --filter @stylish-world/api db:seed",
+    "db:backup": "pnpm --filter @stylish-world/api db:backup",
+    "db:restore": "pnpm --filter @stylish-world/api db:restore"
+  },
+  "devDependencies": {
+    "prettier": "^3.4.2",
+    "turbo": "^2.4.4",
+    "typescript": "^5.7.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp"
+    ]
+  }
+}

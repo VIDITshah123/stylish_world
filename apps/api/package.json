@@ -1,0 +1,52 @@
+{
+  "name": "@stylish-world/api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "lint": "prettier --check \"src/**/*.ts\"",
+    "test": "vitest run",
+    "db:migrate": "tsx src/scripts/migrate.ts",
+    "db:seed": "tsx src/scripts/seed.ts",
+    "db:backup": "tsx src/scripts/backup.ts",
+    "db:restore": "tsx src/scripts/restore.ts"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11.0.2",
+    "@fastify/multipart": "^9.0.3",
+    "@fastify/rate-limit": "^10.2.2",
+    "@libsql/client": "^0.18.0",
+    "@netlify/blobs": "^11.1.12",
+    "@netlify/functions": "^6.2.0",
+    "@stylish-world/shared": "workspace:*",
+    "csv-parse": "^5.6.0",
+    "csv-stringify": "^6.5.2",
+    "drizzle-orm": "^0.40.0",
+    "fastify": "^5.2.1",
+    "node-cron": "^3.0.3",
+    "nodemailer": "^6.10.0",
+    "openid-client": "^6.3.2",
+    "pdfkit": "^0.16.0",
+    "pino": "^9.6.0",
+    "razorpay": "^2.9.6",
+    "sanitize-html": "^2.15.0",
+    "sharp": "^0.33.5",
+    "ulid": "^2.4.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.5",
+    "@types/node-cron": "^3.0.11",
+    "@types/nodemailer": "^6.4.17",
+    "@types/pdfkit": "^0.13.7",
+    "@types/sanitize-html": "^2.13.0",
+    "drizzle-kit": "^0.30.5",
+    "eslint": "^9.20.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.6"
+  }
+}
