@@ -3,12 +3,12 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { SqlExecutor } from "./connection.js";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const migrateModuleDir = path.dirname(fileURLToPath(import.meta.url));
 
 function resolveMigrationsDir(customDir?: string): string {
   if (customDir) return customDir;
   const candidates = [
-    path.join(__dirname, "migrations"),
+    path.join(migrateModuleDir, "migrations"),
     path.resolve(process.cwd(), "apps/api/src/db/migrations"),
     path.resolve(process.cwd(), "src/db/migrations"),
   ];

@@ -19,6 +19,14 @@
     "db:backup": "pnpm --filter @stylish-world/api db:backup",
     "db:restore": "pnpm --filter @stylish-world/api db:restore"
   },
+  "dependencies": {
+    "@libsql/client": "^0.18.0",
+    "@netlify/blobs": "^11.1.12",
+    "@netlify/functions": "^6.2.0",
+    "@stylish-world/shared": "workspace:*",
+    "pdfkit": "^0.16.0",
+    "sharp": "^0.33.5"
+  },
   "devDependencies": {
     "prettier": "^3.4.2",
     "turbo": "^2.4.4",

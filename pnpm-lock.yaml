@@ -7,6 +7,22 @@ settings:
 importers:
 
   .:
+    dependencies:
+      '@libsql/client':
+        specifier: ^0.18.0
+        version: 0.18.0
+      '@netlify/blobs':
+        specifier: ^11.1.12
+        version: 11.1.12
+      '@netlify/functions':
+        specifier: ^6.2.0
+        version: 6.2.0
+      pdfkit:
+        specifier: ^0.16.0
+        version: 0.16.0
+      sharp:
+        specifier: ^0.33.5
+        version: 0.33.5
     devDependencies:
       prettier:
         specifier: ^3.4.2

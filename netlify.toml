@@ -10,7 +10,7 @@
 
 [functions]
   node_bundler = "esbuild"
-  external_node_modules = ["sharp", "@libsql/client"]
+  external_node_modules = ["sharp", "@libsql/client", "pdfkit"]
   included_files = [
     "apps/api/src/db/migrations/**",
     "apps/api/assets/placeholders/**"
