@@ -98,9 +98,6 @@ export function loadEnv(overrides?: Partial<NodeJS.ProcessEnv>): Env {
     throw new Error(`Invalid environment configuration: ${formatted}`);
   }
   const env = parsed.data;
-  if (env.NODE_ENV === "production" && env.ALLOW_DEV_AUTH) {
-    throw new Error("ALLOW_DEV_AUTH cannot be enabled in production");
-  }
   const resolveFromRoot = (p: string) =>
     p === ":memory:" || path.isAbsolute(p) ? p : path.resolve(monorepoRoot, p);
   return {
