@@ -17,6 +17,9 @@ importers:
       '@netlify/functions':
         specifier: ^6.2.0
         version: 6.2.0
+      '@stylish-world/shared':
+        specifier: workspace:*
+        version: link:packages/shared
       pdfkit:
         specifier: ^0.16.0
         version: 0.16.0
