@@ -75,17 +75,19 @@ export function loadEnv(overrides?: Partial<NodeJS.ProcessEnv>): Env {
     }
   }
   const netlifyOrigin =
-    process.env.URL || process.env.DEPLOY_PRIME_URL || undefined;
-  const derivedDefaults: Record<string, string | undefined> =
-    netlifyOrigin && process.env.NETLIFY
-      ? {
-          APP_URL: process.env.APP_URL || netlifyOrigin,
-          API_URL: process.env.API_URL || netlifyOrigin,
-          GOOGLE_REDIRECT_URI:
-            process.env.GOOGLE_REDIRECT_URI ||
-            `${netlifyOrigin}/api/v1/auth/google/callback`,
-        }
-      : {};
+    process.env.URL ||
+    process.env.DEPLOY_PRIME_URL ||
+    process.env.DEPLOY_URL ||
+    undefined;
+  const derivedDefaults: Record<string, string | undefined> = netlifyOrigin
+    ? {
+        APP_URL: process.env.APP_URL || netlifyOrigin,
+        API_URL: process.env.API_URL || netlifyOrigin,
+        GOOGLE_REDIRECT_URI:
+          process.env.GOOGLE_REDIRECT_URI ||
+          `${netlifyOrigin}/api/v1/auth/google/callback`,
+      }
+    : {};
   const parsed = envSchema.safeParse({
     ...process.env,
     ...derivedDefaults,

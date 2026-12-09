@@ -110,6 +110,21 @@ export function verifyCsrfIfMutating(req: FastifyRequest): void {
         }
       }
     }
+    const forwardedHost = req.headers["x-forwarded-host"];
+    if (typeof forwardedHost === "string" && forwardedHost) {
+      const proto =
+        typeof req.headers["x-forwarded-proto"] === "string" &&
+        req.headers["x-forwarded-proto"]
+          ? req.headers["x-forwarded-proto"]
+          : "https";
+      allowed.add(`${proto}://${forwardedHost}`);
+    } else if (
+      (process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME) &&
+      typeof req.headers.host === "string" &&
+      req.headers.host
+    ) {
+      allowed.add(`https://${req.headers.host}`);
+    }
     if (!allowed.has(origin)) {
       throw Errors.forbidden("Untrusted request origin");
     }

@@ -2,19 +2,25 @@ import { cookies, headers } from "next/headers";
 
 async function resolveApiBase(): Promise<string> {
   if (process.env.API_URL) return process.env.API_URL;
-  if (process.env.NETLIFY) {
-    try {
-      const h = await headers();
-      const host = h.get("x-forwarded-host") || h.get("host");
-      if (host) {
-        const proto = h.get("x-forwarded-proto") || "https";
-        return `${proto}://${host}`;
-      }
-    } catch {
-      // ignore outside request lifecycle (e.g. build-time)
+  try {
+    const h = await headers();
+    const host = h.get("x-forwarded-host") || h.get("host");
+    if (
+      host &&
+      (process.env.NETLIFY ||
+        process.env.AWS_LAMBDA_FUNCTION_NAME ||
+        process.env.URL ||
+        process.env.DEPLOY_PRIME_URL ||
+        (!host.startsWith("localhost") && !host.startsWith("127.0.0.1")))
+    ) {
+      const proto = h.get("x-forwarded-proto") || "https";
+      return `${proto}://${host}`;
     }
-    if (process.env.URL) return process.env.URL;
+  } catch {
+    // ignore outside request lifecycle (e.g. build-time)
   }
+  if (process.env.URL) return process.env.URL;
+  if (process.env.DEPLOY_PRIME_URL) return process.env.DEPLOY_PRIME_URL;
   return "http://127.0.0.1:4000";
 }
 
